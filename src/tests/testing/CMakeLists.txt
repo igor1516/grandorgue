@@ -67,6 +67,10 @@ set(go_tests
     sound/processing/GOTestSoundProcessingChain.cpp
     sound/processing/GOTestSoundProcessorTyped.cpp
     sound/providers/GOTestSoundTremulantProviderSynth.cpp
+    sound/render/GOTestRenderProvider.cpp
+    sound/render/GOTestRenderWave.cpp
+    sound/render/GOTestRenderer.cpp
+    sound/render/GOTestSoundRender.cpp
     sound/reverb/GOTestSoundReverb.cpp
     sound/tasks/GOSoundCooperativeTaskTestImpl.cpp
     sound/tasks/GOSoundTaskTestImpl.cpp
