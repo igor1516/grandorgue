@@ -27,6 +27,8 @@ private:
 
   void OnSize(wxSizeEvent &event);
   void OnCharHook(wxKeyEvent &e);
+  /** Handles the F11 accelerator of the panel window */
+  void OnFullScreen(wxCommandEvent &event);
 
 public:
   GOGUIPanelView(
@@ -39,6 +41,13 @@ public:
   static GOGUIPanelView *createWithFrame(
     GODocumentBase *doc, GOGUIPanel *panel);
   void SyncState();
+
+  /**
+   * Switches the panel window between full screen (no decorations, the
+   * panel zoomed to fill the display) and its previous size. The state is
+   * stored in the combination file of the organ with the window size.
+   */
+  void ToggleFullScreen();
 
   void Raise();
   bool Destroy();

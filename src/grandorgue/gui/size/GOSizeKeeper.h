@@ -1,6 +1,6 @@
 /*
  * Copyright 2006 Milan Digital Audio LLC
- * Copyright 2009-2024 GrandOrgue contributors (see AUTHORS)
+ * Copyright 2009-2026 GrandOrgue contributors (see AUTHORS)
  * License GPL-2.0 or later
  * (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
  */
@@ -30,6 +30,8 @@ private:
   wxRect m_rect = wxRect(wxDefaultPosition, wxDefaultSize);
   int m_DisplayNum = -1;
   bool m_IsMaximized = false;
+  /** The window covered the whole display, without decorations */
+  bool m_IsFullScreen = false;
   // additional sizes for elements
   std::map<wxString, int> m_AdditionalSizes;
 
@@ -50,8 +52,18 @@ public:
   // save the size info to the config file
   virtual void Save(GOConfigWriter &cfg) override;
 
+  bool IsFullScreen() const { return m_IsFullScreen; }
+
   // gets the current size info of the window
   virtual void CaptureSizeInfo(const wxTopLevelWindow &win);
+
+  /**
+   * Captures the position, the size and the maximized state of a window that
+   * is not full screen. Called by CaptureSizeInfo() and before a window
+   * enters full screen, so that the window state to return to is saved.
+   * @param win a window that is not full screen
+   */
+  void CaptureWindowedSizeInfo(const wxTopLevelWindow &win);
 
   // make the windows position and size as the stored size info
   void ApplySizeInfo(wxTopLevelWindow &win);

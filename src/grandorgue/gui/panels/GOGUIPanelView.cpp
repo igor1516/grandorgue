@@ -9,6 +9,7 @@
 
 #include <algorithm>
 
+#include <wx/accel.h>
 #include <wx/app.h>
 #include <wx/display.h>
 #include <wx/frame.h>
@@ -21,6 +22,9 @@
 
 #include "GOGUIPanel.h"
 #include "GOGUIPanelWidget.h"
+
+/** The command of the F11 accelerator of a panel window */
+static constexpr int ID_PANEL_FULL_SCREEN = wxID_HIGHEST + 1;
 
 BEGIN_EVENT_TABLE(GOGUIPanelView, wxScrolledWindow)
 EVT_SIZE(GOGUIPanelView::OnSize)
@@ -92,6 +96,9 @@ GOGUIPanelView::GOGUIPanelView(
   wxSize scaledsize = m_panelwidget->SetInitialSize(topWindow->GetClientSize());
 
   topWindow->Show();
+  // after Show(): a hidden window cannot cover the display on all platforms
+  if (panel->IsFullScreen())
+    topWindow->ShowFullScreen(true);
   topWindow->Update();
 
   // Ensure that scrollbars will appear when they are needed
@@ -122,13 +129,38 @@ GOGUIPanelView::GOGUIPanelView(
   // GOAppWindow's own EVT_CHAR_HOOK already covers them.
   if (topWindow != wxTheApp->GetTopWindow())
     topWindow->Bind(wxEVT_CHAR_HOOK, &GOGUIPanelView::OnCharHook, this);
+
+  // F11 toggles full screen. An accelerator works even when no control of
+  // the panel window has the keyboard focus, unlike EVT_CHAR_HOOK on GTK
+  wxAcceleratorEntry fullScreenEntry(
+    wxACCEL_NORMAL, WXK_F11, ID_PANEL_FULL_SCREEN);
+
+  topWindow->SetAcceleratorTable(wxAcceleratorTable(1, &fullScreenEntry));
+  topWindow->Bind(
+    wxEVT_MENU, &GOGUIPanelView::OnFullScreen, this, ID_PANEL_FULL_SCREEN);
 }
 
 GOGUIPanelView::~GOGUIPanelView() {
   if (m_TopWindow && m_TopWindow != wxTheApp->GetTopWindow())
     m_TopWindow->Unbind(wxEVT_CHAR_HOOK, &GOGUIPanelView::OnCharHook, this);
+  if (m_TopWindow)
+    m_TopWindow->Unbind(
+      wxEVT_MENU, &GOGUIPanelView::OnFullScreen, this, ID_PANEL_FULL_SCREEN);
   if (m_panel)
     m_panel->SetView(NULL);
+}
+
+void GOGUIPanelView::ToggleFullScreen() {
+  const bool isFullScreen = m_TopWindow->IsFullScreen();
+
+  // remember where the window was, to return there from full screen
+  if (!isFullScreen && m_panel)
+    m_panel->CaptureWindowedSizeInfo(*m_TopWindow);
+  m_TopWindow->ShowFullScreen(!isFullScreen);
+}
+
+void GOGUIPanelView::OnFullScreen(wxCommandEvent &WXUNUSED(event)) {
+  ToggleFullScreen();
 }
 
 void GOGUIPanelView::OnCharHook(wxKeyEvent &e) {

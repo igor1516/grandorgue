@@ -952,6 +952,23 @@ settings file.
         <para>
 GrandOrgue provides additional panels. These panels work as console extensions and are not displayed by default. They can be accessed via the <link linkend="panel">Panels</link> menu.</para>
       </sect2>
+      <sect2 id="panelfullscreen">
+        <title>Panel size and full screen</title>
+        <indexterm>
+          <primary>Full screen</primary>
+        </indexterm>
+        <para>
+Every panel window can be resized or maximized freely: the panel is zoomed to
+fill the window while keeping its aspect ratio, from a quarter up to four times
+its size. The rest of the window is black.</para>
+        <para>
+Press <emphasis>F11</emphasis> in a panel window to show it full screen, without
+the window title and borders, and <emphasis>F11</emphasis> again to return to the
+window. This is useful for a touch screen mounted in an organ console. Whether a
+panel is shown full screen is saved in the organ settings together with the
+size and the position of its window. When <emphasis>F11</emphasis> is used as a
+keyboard shortcut of a console element, it switches to full screen instead.</para>
+      </sect2>
     </sect1>
     <sect1 id="messagelog">
       <title>Message log</title>

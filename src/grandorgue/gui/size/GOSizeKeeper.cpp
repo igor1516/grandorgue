@@ -1,6 +1,6 @@
 /*
  * Copyright 2006 Milan Digital Audio LLC
- * Copyright 2009-2024 GrandOrgue contributors (see AUTHORS)
+ * Copyright 2009-2026 GrandOrgue contributors (see AUTHORS)
  * License GPL-2.0 or later
  * (https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).
  */
@@ -21,6 +21,7 @@ const wxString WX_WINDOW_WIDTH = wxT("WindowWidth");
 const wxString WX_WINDOW_HEIGHT = wxT("WindowHeight");
 const wxString WX_DISPLAY_NUMBER = wxT("DisplayNumber");
 const wxString WX_WINDOW_MAXIMIZED = wxT("WindowMaximized");
+const wxString WX_WINDOW_FULL_SCREEN = wxT("WindowFullScreen");
 const wxString WX_ADDITIONAL_SIZE_COUNT = wxT("AdditionalSizeCount");
 const wxString WX_ADDITIONAL_SIZE_KEY_FMT = wxT("AdditionalSize.%03d.key");
 const wxString WX_ADDITIONAL_SIZE_VALUE_FMT = wxT("AdditionalSize.%03d.value");
@@ -50,6 +51,8 @@ void GOSizeKeeper::Load(GOConfigReader &cfg, const wxString &group) {
     CMBSetting, m_group, WX_DISPLAY_NUMBER, -1, windowLimit, false, -1);
   m_IsMaximized
     = cfg.ReadBoolean(CMBSetting, m_group, WX_WINDOW_MAXIMIZED, false, false);
+  m_IsFullScreen
+    = cfg.ReadBoolean(CMBSetting, m_group, WX_WINDOW_FULL_SCREEN, false, false);
   m_AdditionalSizes.clear();
   for (unsigned i = 1; i <= additionalSizeCount; i++) {
     m_AdditionalSizes[cfg.ReadString(
@@ -71,6 +74,10 @@ void GOSizeKeeper::Load(GOConfigReader &cfg, const wxString &group) {
 // save the size info to the config file
 void GOSizeKeeper::Save(GOConfigWriter &cfg) {
   cfg.WriteBoolean(m_group, WX_WINDOW_MAXIMIZED, m_IsMaximized);
+  // written only when set, so the combination files of the windows that are
+  // never shown full screen stay as before
+  if (m_IsFullScreen)
+    cfg.WriteBoolean(m_group, WX_WINDOW_FULL_SCREEN, m_IsFullScreen);
   if (m_DisplayNum >= 0)
     cfg.WriteInteger(m_group, WX_DISPLAY_NUMBER, m_DisplayNum);
 
@@ -107,6 +114,14 @@ void GOSizeKeeper::Save(GOConfigWriter &cfg) {
 
 // gets the current size info of the window
 void GOSizeKeeper::CaptureSizeInfo(const wxTopLevelWindow &win) {
+  m_IsFullScreen = win.IsFullScreen();
+  // A full screen window covers the display: keep the size and the position
+  // it had before, so it returns there when it leaves full screen next time
+  if (!m_IsFullScreen)
+    CaptureWindowedSizeInfo(win);
+}
+
+void GOSizeKeeper::CaptureWindowedSizeInfo(const wxTopLevelWindow &win) {
   m_rect = win.GetRect();
   m_IsMaximized = win.IsMaximized();
 
