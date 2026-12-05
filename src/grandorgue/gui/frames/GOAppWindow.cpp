@@ -314,7 +314,7 @@ GOAppWindow::GOAppWindow(
     ID_METER_FRAME_SPIN,
     wxEmptyString,
     wxDefaultPosition,
-    wxSize(50, wxDefaultCoord),
+    FromDIP(wxSize(50, wxDefaultCoord)),
     wxSP_ARROW_KEYS,
     0,
     999);
@@ -328,7 +328,7 @@ GOAppWindow::GOAppWindow(
     ID_METER_AUDIO_SPIN,
     wxEmptyString,
     wxDefaultPosition,
-    wxSize(50, wxDefaultCoord),
+    FromDIP(wxSize(50, wxDefaultCoord)),
     wxSP_ARROW_KEYS,
     -120,
     20);
@@ -368,7 +368,7 @@ GOAppWindow::GOAppWindow(
     ID_METER_TRANSPOSE_SPIN,
     wxEmptyString,
     wxDefaultPosition,
-    wxSize(46, wxDefaultCoord),
+    FromDIP(wxSize(46, wxDefaultCoord)),
     wxSP_ARROW_KEYS,
     -11,
     11);
@@ -386,7 +386,7 @@ GOAppWindow::GOAppWindow(
     ID_METER_POLY_SPIN,
     wxEmptyString,
     wxDefaultPosition,
-    wxSize(62, wxDefaultCoord),
+    FromDIP(wxSize(62, wxDefaultCoord)),
     wxSP_ARROW_KEYS,
     1,
     MAX_POLYPHONY);

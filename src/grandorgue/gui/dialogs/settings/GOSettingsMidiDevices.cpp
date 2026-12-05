@@ -92,7 +92,10 @@ SettingsMidiDevices::SettingsMidiDevices(
     wxDefaultSpan,
     wxALIGN_LEFT | wxALIGN_BOTTOM | wxALL);
   m_RecorderDevice = new wxChoice(
-    this, ID_RECORDERDEVICE, wxDefaultPosition, wxSize(100, wxDefaultCoord));
+    this,
+    ID_RECORDERDEVICE,
+    wxDefaultPosition,
+    FromDIP(wxSize(100, wxDefaultCoord)));
   bottomGb->Add(
     m_RecorderDevice, wxGBPosition(1, 0), wxGBSpan(1, 2), wxEXPAND | wxALL);
   bottomGb->Add(

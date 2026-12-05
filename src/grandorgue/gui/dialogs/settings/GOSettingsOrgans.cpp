@@ -69,15 +69,15 @@ GOSettingsOrgans::GOSettingsOrgans(
   wxGridBagSizer *const gbSizer = new wxGridBagSizer(5, 5);
 
   m_GridOrgans
-    = new GOGrid(this, ID_ORGANS, wxDefaultPosition, wxSize(100, 40));
+    = new GOGrid(this, ID_ORGANS, wxDefaultPosition, FromDIP(wxSize(100, 40)));
   m_GridOrgans->CreateGrid(0, GRID_N_COLS, wxGrid::wxGridSelectRows);
   m_GridOrgans->HideRowLabels();
   m_GridOrgans->EnableEditing(false);
-  m_GridOrgans->SetColSize(GRID_COL_NAME, 200);
+  m_GridOrgans->SetColSize(GRID_COL_NAME, FromDIP(200));
   m_GridOrgans->SetColLabelValue(GRID_COL_NAME, _("Name"));
-  m_GridOrgans->SetColSize(GRID_COL_MIDI, 50);
+  m_GridOrgans->SetColSize(GRID_COL_MIDI, FromDIP(50));
   m_GridOrgans->SetColLabelValue(GRID_COL_MIDI, _("MIDI"));
-  m_GridOrgans->SetColSize(GRID_COL_PATH, 300);
+  m_GridOrgans->SetColSize(GRID_COL_PATH, FromDIP(300));
   m_GridOrgans->SetColLabelValue(GRID_COL_PATH, _("Path"));
   m_GridOrgans->SetColumnRightVisible(GRID_COL_PATH, true);
 

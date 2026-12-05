@@ -58,21 +58,21 @@ GOSettingsMidiInitial::GOSettingsMidiInitial(
     wxALL);
   topSizer->AddSpacer(5);
 
-  m_Initials
-    = new GOGrid(this, ID_INITIALS, wxDefaultPosition, wxSize(100, 40));
+  m_Initials = new GOGrid(
+    this, ID_INITIALS, wxDefaultPosition, FromDIP(wxSize(100, 40)));
 
   m_Initials->CreateGrid(0, GRID_N_COLS, wxGrid::wxGridSelectRows);
   m_Initials->HideRowLabels();
   m_Initials->EnableEditing(false);
-  m_Initials->SetColSize(GRID_COL_GROUP, 150);
+  m_Initials->SetColSize(GRID_COL_GROUP, FromDIP(150));
   m_Initials->SetColLabelValue(GRID_COL_GROUP, _("Group"));
-  m_Initials->SetColSize(GRID_COL_TYPE, 100);
+  m_Initials->SetColSize(GRID_COL_TYPE, FromDIP(100));
   m_Initials->SetColLabelValue(GRID_COL_TYPE, _("Type"));
-  m_Initials->SetColSize(GRID_COL_NAME, 200);
+  m_Initials->SetColSize(GRID_COL_NAME, FromDIP(200));
   m_Initials->SetColLabelValue(GRID_COL_NAME, _("Name"));
-  m_Initials->SetColSize(GRID_COL_MATCH, 200);
+  m_Initials->SetColSize(GRID_COL_MATCH, FromDIP(200));
   m_Initials->SetColLabelValue(GRID_COL_MATCH, _("Matching"));
-  m_Initials->SetColSize(GRID_COL_CONFIGURED, 100);
+  m_Initials->SetColSize(GRID_COL_CONFIGURED, FromDIP(100));
   m_Initials->SetColLabelValue(GRID_COL_CONFIGURED, _("Configured"));
 
   topSizer->Add(m_Initials, 1, wxEXPAND | wxALL, 5);

@@ -12,12 +12,21 @@
 
 #include "Images.h"
 
+/** The size of the gauge bitmap at 100% DPI scaling, in pixels */
+static constexpr int GAUGE_WIDTH = 73;
+static constexpr int GAUGE_HEIGHT = 11;
+
 BEGIN_EVENT_TABLE(GOAudioGauge, wxControl)
 EVT_PAINT(GOAudioGauge::OnPaint)
 END_EVENT_TABLE()
 
 GOAudioGauge::GOAudioGauge(wxWindow *parent, wxWindowID id, const wxPoint &pos)
-  : wxControl(parent, id, pos, wxSize(73, 11), wxNO_BORDER),
+  : wxControl(
+    parent,
+    id,
+    pos,
+    wxWindow::FromDIP(wxSize(GAUGE_WIDTH, GAUGE_HEIGHT), parent),
+    wxNO_BORDER),
     m_Value(0),
     m_Clip(false),
     m_Update(false) {
@@ -29,12 +38,20 @@ GOAudioGauge::~GOAudioGauge(void) {}
 
 void GOAudioGauge::OnPaint(wxPaintEvent &event) {
   wxPaintDC dc(this);
+  const wxSize clientSize = GetClientSize();
+
   m_Update = false;
+  // compose the gauge at its native size and stretch it to the control,
+  // which is larger on a display with a DPI scaling above 100%
+  dc.SetUserScale(
+    clientSize.GetWidth() / (double)GAUGE_WIDTH,
+    clientSize.GetHeight() / (double)GAUGE_HEIGHT);
+
   int split = (m_Value + 1) << 1;
-  dc.Blit(0, 0, split, 11, &m_gaugedc, 0, 11);
+  dc.Blit(0, 0, split, GAUGE_HEIGHT, &m_gaugedc, 0, GAUGE_HEIGHT);
   if (66 - split)
-    dc.Blit(split, 0, 66 - split, 11, &m_gaugedc, split, 0);
-  dc.Blit(66, 0, 7, 11, &m_gaugedc, 66, m_Clip ? 11 : 0);
+    dc.Blit(split, 0, 66 - split, GAUGE_HEIGHT, &m_gaugedc, split, 0);
+  dc.Blit(66, 0, 7, GAUGE_HEIGHT, &m_gaugedc, 66, m_Clip ? GAUGE_HEIGHT : 0);
 }
 
 void GOAudioGauge::SetValue(int what) {

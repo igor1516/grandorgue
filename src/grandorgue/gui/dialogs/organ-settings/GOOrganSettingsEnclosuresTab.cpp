@@ -125,7 +125,11 @@ GOOrganSettingsEnclosuresTab::GOOrganSettingsEnclosuresTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxLEFT | wxBOTTOM,
     5);
   m_MinAmpLevelEdit = new wxTextCtrl(
-    this, ID_EVENT_MIN_AMP_LEVEL, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_MIN_AMP_LEVEL,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   mainSizer->Add(
     m_MinAmpLevelEdit,
     wxGBPosition(3, 2),
@@ -144,7 +148,7 @@ GOOrganSettingsEnclosuresTab::GOOrganSettingsEnclosuresTab(
     ID_EVENT_LOW_SHELF_FREQUENCY,
     wxEmptyString,
     wxDefaultPosition,
-    EDIT_SIZE);
+    FromDIP(EDIT_SIZE));
   mainSizer->Add(
     m_LowShelfFrequencyEdit,
     wxGBPosition(4, 2),
@@ -163,7 +167,7 @@ GOOrganSettingsEnclosuresTab::GOOrganSettingsEnclosuresTab(
     ID_EVENT_LOW_SHELF_ATTENUATION_DB,
     wxEmptyString,
     wxDefaultPosition,
-    EDIT_SIZE);
+    FromDIP(EDIT_SIZE));
   mainSizer->Add(
     m_LowShelfAttenuationDbEdit,
     wxGBPosition(5, 2),
@@ -182,7 +186,7 @@ GOOrganSettingsEnclosuresTab::GOOrganSettingsEnclosuresTab(
     ID_EVENT_HIGH_SHELF_FREQUENCY,
     wxEmptyString,
     wxDefaultPosition,
-    EDIT_SIZE);
+    FromDIP(EDIT_SIZE));
   mainSizer->Add(
     m_HighShelfFrequencyEdit,
     wxGBPosition(6, 2),
@@ -201,7 +205,7 @@ GOOrganSettingsEnclosuresTab::GOOrganSettingsEnclosuresTab(
     ID_EVENT_HIGH_SHELF_ATTENUATION_DB,
     wxEmptyString,
     wxDefaultPosition,
-    EDIT_SIZE);
+    FromDIP(EDIT_SIZE));
   mainSizer->Add(
     m_HighShelfAttenuationDbEdit,
     wxGBPosition(7, 2),

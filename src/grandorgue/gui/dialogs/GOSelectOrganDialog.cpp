@@ -39,16 +39,16 @@ GOSelectOrganDialog::GOSelectOrganDialog(wxWindow *parent, GOConfig &config)
   wxBoxSizer *topSizer = new wxBoxSizer(wxVERTICAL);
 
   m_GridOrgans
-    = new GOGrid(this, ID_ORGANS, wxDefaultPosition, wxSize(100, 40));
+    = new GOGrid(this, ID_ORGANS, wxDefaultPosition, FromDIP(wxSize(100, 40)));
   m_GridOrgans->CreateGrid(0, 3, wxGrid::wxGridSelectRows);
   m_GridOrgans->HideRowLabels();
   m_GridOrgans->EnableEditing(false);
   m_GridOrgans->SetColLabelValue(GRID_COL_NAME, _("Name"));
   m_GridOrgans->SetColLabelValue(GRID_COL_PACKAGE, _("Organ package"));
   m_GridOrgans->SetColLabelValue(GRID_COL_PATH, _("Organ path"));
-  m_GridOrgans->SetColSize(GRID_COL_NAME, 150);
-  m_GridOrgans->SetColSize(GRID_COL_PACKAGE, 150);
-  m_GridOrgans->SetColSize(GRID_COL_PATH, 300);
+  m_GridOrgans->SetColSize(GRID_COL_NAME, FromDIP(150));
+  m_GridOrgans->SetColSize(GRID_COL_PACKAGE, FromDIP(150));
+  m_GridOrgans->SetColSize(GRID_COL_PATH, FromDIP(300));
   m_GridOrgans->SetColumnRightVisible(GRID_COL_PATH, true);
   topSizer->Add(m_GridOrgans, 1, wxEXPAND | wxALL, 5);
 

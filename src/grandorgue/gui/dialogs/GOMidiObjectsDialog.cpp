@@ -124,7 +124,7 @@ GOMidiObjectsDialog::GOMidiObjectsDialog(
   topSizer->AddSpacer(5);
 
   m_ObjectsGrid
-    = new GOGrid(this, ID_LIST, wxDefaultPosition, wxSize(350, 200));
+    = new GOGrid(this, ID_LIST, wxDefaultPosition, FromDIP(wxSize(350, 200)));
   m_ObjectsGrid->CreateGrid(0, GRID_N_COLS, wxGrid::wxGridSelectRows);
   m_ObjectsGrid->HideRowLabels();
   m_ObjectsGrid->EnableEditing(false);
@@ -132,10 +132,10 @@ GOMidiObjectsDialog::GOMidiObjectsDialog(
   m_ObjectsGrid->SetColLabelValue(GRID_COL_ELEMENT, _("Element"));
   m_ObjectsGrid->SetColLabelValue(GRID_COL_PATH, _("Path"));
   m_ObjectsGrid->SetColLabelValue(GRID_COL_CONFIGURED, _("Configured"));
-  m_ObjectsGrid->SetColSize(GRID_COL_TYPE, 100);
-  m_ObjectsGrid->SetColSize(GRID_COL_ELEMENT, 100);
-  m_ObjectsGrid->SetColSize(GRID_COL_PATH, 200);
-  m_ObjectsGrid->SetColSize(GRID_COL_CONFIGURED, 30);
+  m_ObjectsGrid->SetColSize(GRID_COL_TYPE, FromDIP(100));
+  m_ObjectsGrid->SetColSize(GRID_COL_ELEMENT, FromDIP(100));
+  m_ObjectsGrid->SetColSize(GRID_COL_PATH, FromDIP(200));
+  m_ObjectsGrid->SetColSize(GRID_COL_CONFIGURED, FromDIP(30));
 
   topSizer->Add(m_ObjectsGrid, 1, wxEXPAND | wxALL, 5);
 

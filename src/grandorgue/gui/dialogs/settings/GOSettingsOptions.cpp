@@ -355,7 +355,7 @@ GOSettingsOptions::GOSettingsOptions(GOConfig &settings, wxWindow *parent)
       ID_MEMORY_LIMIT,
       wxEmptyString,
       wxDefaultPosition,
-      wxSize(150, wxDefaultCoord)),
+      FromDIP(wxSize(150, wxDefaultCoord))),
     0,
     wxALL);
   m_MemoryLimit->SetRange(0, 1024 * 1024);

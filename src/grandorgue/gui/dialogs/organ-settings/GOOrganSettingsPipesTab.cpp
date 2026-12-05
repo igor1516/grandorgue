@@ -176,7 +176,11 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_Amplitude = new wxTextCtrl(
-    this, ID_EVENT_AMPLITUDE, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_AMPLITUDE,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   gb->Add(m_Amplitude, wxGBPosition(0, 2), wxDefaultSpan, wxEXPAND);
   m_AmplitudeSpin = new wxSpinButton(this, ID_EVENT_AMPLITUDE_SPIN);
   m_AmplitudeSpin->SetRange(0, 1000);
@@ -189,7 +193,7 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_Gain = new wxTextCtrl(
-    this, ID_EVENT_GAIN, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this, ID_EVENT_GAIN, wxEmptyString, wxDefaultPosition, FromDIP(EDIT_SIZE));
   gb->Add(m_Gain, wxGBPosition(1, 2), wxDefaultSpan, wxEXPAND);
   m_GainSpin = new wxSpinButton(this, ID_EVENT_GAIN_SPIN);
   m_GainSpin->SetRange(
@@ -203,7 +207,11 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_ManualTuning = new wxTextCtrl(
-    this, ID_EVENT_MANUAL_TUNING, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_MANUAL_TUNING,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   gb->Add(m_ManualTuning, wxGBPosition(2, 2), wxDefaultSpan, wxEXPAND);
   m_ManualTuningSpin = new wxSpinButton(this, ID_EVENT_MANUAL_TUNING_SPIN);
   m_ManualTuningSpin->SetRange(
@@ -220,7 +228,7 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     ID_EVENT_AUTO_TUNING_CORRECTION,
     wxEmptyString,
     wxDefaultPosition,
-    EDIT_SIZE);
+    FromDIP(EDIT_SIZE));
   gb->Add(m_AutoTuningCorrection, wxGBPosition(3, 2), wxDefaultSpan, wxEXPAND);
   m_AutoTuningCorrectionSpin
     = new wxSpinButton(this, ID_EVENT_AUTO_TUNING_CORRECTION_SPIN);
@@ -235,7 +243,7 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_Delay = new wxTextCtrl(
-    this, ID_EVENT_DELAY, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this, ID_EVENT_DELAY, wxEmptyString, wxDefaultPosition, FromDIP(EDIT_SIZE));
   gb->Add(m_Delay, wxGBPosition(4, 2), wxDefaultSpan, wxEXPAND);
   m_DelaySpin = new wxSpinButton(this, ID_EVENT_DELAY_SPIN);
   m_DelaySpin->SetRange(0, 10000);
@@ -248,7 +256,11 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_ReleaseLength = new wxTextCtrl(
-    this, ID_EVENT_RELEASE_LENGTH, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_RELEASE_LENGTH,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   gb->Add(m_ReleaseLength, wxGBPosition(5, 2), wxDefaultSpan, wxEXPAND);
   m_ReleaseLengthSpin = new wxSpinButton(this, ID_EVENT_RELEASE_LENGTH_SPIN);
   m_ReleaseLengthSpin->SetRange(0, RELEASE_LENGTH_MAX_INDEX);
@@ -261,7 +273,11 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_ToneBalance = new wxTextCtrl(
-    this, ID_EVENT_TONE_BALANCE, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_TONE_BALANCE,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   gb->Add(m_ToneBalance, wxGBPosition(6, 2), wxDefaultSpan, wxEXPAND);
   m_ToneBalanceSpin = new wxSpinButton(this, ID_EVENT_TONE_BALANCE_SPIN);
   m_ToneBalanceSpin->SetRange(
@@ -275,7 +291,11 @@ GOOrganSettingsPipesTab::GOOrganSettingsPipesTab(
     wxALIGN_RIGHT | wxALIGN_CENTER_VERTICAL | wxBOTTOM,
     5);
   m_AudioGroup = new wxComboBox(
-    this, ID_EVENT_AUDIO_GROUP, wxEmptyString, wxDefaultPosition, EDIT_SIZE);
+    this,
+    ID_EVENT_AUDIO_GROUP,
+    wxEmptyString,
+    wxDefaultPosition,
+    FromDIP(EDIT_SIZE));
   m_AudioGroup->Append(wxEmptyString);
   gb->Add(m_AudioGroup, wxGBPosition(7, 1), wxGBSpan(1, 3), wxEXPAND);
 

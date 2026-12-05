@@ -134,7 +134,7 @@ GOSettingsAudio::GOSettingsAudio(
       ID_SAMPLES_PER_BUFFER,
       wxEmptyString,
       wxDefaultPosition,
-      wxSize(130, wxDefaultCoord)));
+      FromDIP(wxSize(130, wxDefaultCoord))));
 
   boxSound->Add(gridOutput, 1, wxEXPAND | wxALL, 5);
   gridRoot->Add(

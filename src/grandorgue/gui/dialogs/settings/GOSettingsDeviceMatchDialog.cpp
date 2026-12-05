@@ -32,7 +32,7 @@ GOSettingsDeviceMatchDialog::GOSettingsDeviceMatchDialog(
     wxID_ANY,
     _("Device matching properties"),
     wxDefaultPosition,
-    wxSize(400, -1),
+    wxWindow::FromDIP(wxSize(400, -1), parent),
     wxDEFAULT_DIALOG_STYLE | wxRESIZE_BORDER | wxDIALOG_NO_PARENT),
     p_OtherDevices(otherDevices) {
   wxBoxSizer *const topSizer = new wxBoxSizer(wxVERTICAL);
@@ -46,7 +46,7 @@ GOSettingsDeviceMatchDialog::GOSettingsDeviceMatchDialog(
     wxALIGN_RIGHT | wxALL | wxALIGN_CENTER_VERTICAL,
     5);
   t_PhysicalName = new wxTextCtrl(
-    this, wxID_ANY, wxEmptyString, wxDefaultPosition, wxSize(400, -1));
+    this, wxID_ANY, wxEmptyString, wxDefaultPosition, FromDIP(wxSize(400, -1)));
   t_PhysicalName->SetEditable(false);
   mainSizer->Add(t_PhysicalName, 1, wxEXPAND | wxALL, 5);
   mainSizer->Add(
