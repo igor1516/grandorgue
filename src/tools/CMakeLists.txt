@@ -35,4 +35,14 @@ if (INSTALL_DEPEND STREQUAL "ON")
   CopyDependencies(GrandOrguePerfTest "${BININSTDIR}/GrandOrguePerfTest${CMAKE_EXECUTABLE_SUFFIX}" golib)
 endif()
 
+add_executable(GrandOrgueBench GOBench.cpp)
+BUILD_EXECUTABLE(GrandOrgueBench)
+target_include_directories(GrandOrgueBench PUBLIC ${CMAKE_SOURCE_DIR}/src/grandorgue)
+target_link_libraries(GrandOrgueBench golib)
+if (INSTALL_DEPEND STREQUAL "ON")
+  # fixup_bundle scans all executables in bin/; ensure they are all fully written first
+  add_dependencies(GrandOrgueBench GrandOrgue GrandOrgueTool GrandOrguePerfTest)
+  CopyDependencies(GrandOrgueBench "${BININSTDIR}/GrandOrgueBench${CMAKE_EXECUTABLE_SUFFIX}" golib)
+endif()
+
 add_custom_target(runperftest COMMAND GrandOrguePerfTest "${CMAKE_SOURCE_DIR}/tests" DEPENDS GrandOrguePerfTest)

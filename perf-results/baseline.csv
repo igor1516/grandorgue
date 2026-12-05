@@ -1,0 +1,7 @@
+label,organ,rate,interpolation,threads,buffer,latency_ms,callbacks,p50_pct,p99_pct,max_pct,overruns,cpu_pct,avg_voices,max_voices
+baseline-d3105fe,synthetic,48000,polyphase,4,128,2.66667,5625,6.60146,16.1933,41.3408,0,12.2467,401,410
+baseline-d3105fe,synthetic,48000,polyphase,4,256,5.33333,2812,4.93684,11.9198,51.1912,0,8.71714,401,410
+baseline-d3105fe,synthetic,48000,sinc,4,128,2.66667,5625,7.59821,17.9918,66.4958,0,13.5437,401,410
+baseline-d3105fe,synthetic,48000,sinc,4,256,5.33333,2812,4.81817,11.8892,49.9387,0,9.13486,401,410
+baseline-restrike250,synthetic,48000,polyphase,4,128,2.66667,5625,19.0223,49.3795,100.93,1,38.0489,1628,2130
+baseline-restrike250,synthetic,48000,polyphase,4,256,5.33333,2812,12.1966,32.173,47.9629,0,25.9655,1657,2130
