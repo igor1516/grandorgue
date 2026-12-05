@@ -38,6 +38,9 @@ TIMBRES = [
     ("Trumpet", lambda n: 1.0 / n**0.6 * (1.3 if n % 2 else 0.8)),
 ]
 SAMPLE_WIDTH = 2
+# The drawstop grid of the console panel
+DRAWSTOP_COLS = 4
+DRAWSTOP_ROWS = 6
 FULL_SCALE = 32767
 
 
@@ -157,9 +160,38 @@ def write_odf(path, args, ranks):
         "DivisionalsStoreIntramanualCouplers=N",
         "GeneralsStoreDivisionalCouplers=N",
         "CombinationsStoreNonDisplayedDrawstops=Y",
+        # A plain console panel, so the organ opens in the GrandOrgue GUI too
+        "DispScreenSizeHoriz=%d" % args.panel_width,
+        "DispScreenSizeVert=%d" % args.panel_height,
+        "DispDrawstopBackgroundImageNum=1",
+        "DispConsoleBackgroundImageNum=1",
+        "DispKeyHorizBackgroundImageNum=1",
+        "DispKeyVertBackgroundImageNum=1",
+        "DispDrawstopInsetBackgroundImageNum=1",
+        "DispControlLabelFont=Arial",
+        "DispShortcutKeyLabelFont=Arial",
+        "DispShortcutKeyLabelColour=Black",
+        "DispGroupLabelFont=Arial",
+        "DispDrawstopCols=%d" % DRAWSTOP_COLS,
+        "DispDrawstopRows=%d" % DRAWSTOP_ROWS,
+        "DispDrawstopColsOffset=N",
+        "DispDrawstopOuterColOffsetUp=N",
+        "DispPairDrawstopCols=N",
+        "DispExtraDrawstopRows=0",
+        "DispExtraDrawstopCols=0",
+        "DispButtonCols=10",
+        "DispExtraButtonRows=0",
+        "DispExtraPedalButtonRow=N",
+        "DispButtonsAboveManuals=N",
+        "DispTrimAboveManuals=N",
+        "DispTrimBelowManuals=N",
+        "DispTrimAboveExtraRows=N",
+        "DispExtraDrawstopRowsAboveExtraButtonRows=N",
+        "NumberOfLabels=0",
         "",
         "[Manual001]",
         "Name=Manual",
+        "Displayed=Y",
         "NumberOfLogicalKeys=%d" % args.keys,
         "FirstAccessibleKeyLogicalKeyNumber=1",
         "FirstAccessibleKeyMIDINoteNumber=%d" % args.first_note,
@@ -182,9 +214,16 @@ def write_odf(path, args, ranks):
             "WindchestGroup=%03d" % rank["windchest"],
             "Percussive=%s" % ("Y" if rank["percussive"] else "N"),
             "DefaultToEngaged=N",
-            "Displayed=N",
             "AmplitudeLevel=100",
         ]
+        # The drawstops of the first DRAWSTOP_COLS * DRAWSTOP_ROWS ranks are
+        # shown on the console, column by column
+        if i < DRAWSTOP_COLS * DRAWSTOP_ROWS:
+            lines += ["Displayed=Y",
+                      "DispDrawstopCol=%d" % (1 + i // DRAWSTOP_ROWS),
+                      "DispDrawstopRow=%d" % (1 + i % DRAWSTOP_ROWS)]
+        else:
+            lines.append("Displayed=N")
         lines += ["Pipe%03d=%s" % (k + 1, f) for k, f in enumerate(rank["files"])]
         lines.append("")
     with open(path, "w", newline="\r\n") as odf:
@@ -206,6 +245,9 @@ def main():
     parser.add_argument("--release-ms", type=int, default=600)
     parser.add_argument("--bell-ms", type=int, default=3000)
     parser.add_argument("--seed", type=int, default=1)
+    parser.add_argument("--panel-width", type=int, default=1024,
+                        help="console panel width in pixels")
+    parser.add_argument("--panel-height", type=int, default=600)
     args = parser.parse_args()
 
     rng = np.random.default_rng(args.seed)
