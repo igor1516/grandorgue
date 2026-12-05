@@ -7,6 +7,8 @@
 
 #include "GOGUIPanelView.h"
 
+#include <algorithm>
+
 #include <wx/app.h>
 #include <wx/display.h>
 #include <wx/frame.h>
@@ -23,6 +25,23 @@
 BEGIN_EVENT_TABLE(GOGUIPanelView, wxScrolledWindow)
 EVT_SIZE(GOGUIPanelView::OnSize)
 END_EVENT_TABLE()
+
+/**
+ * The client size a new panel window gets before its saved size is applied:
+ * the panel at the DPI scaling of the display, which is the size the user
+ * expects from other applications, limited to the work area of the display.
+ * On platforms with logical coordinates (GTK, macOS) FromDIP() is the
+ * identity and the system scales the window.
+ */
+static wxSize initial_client_size(
+  const wxTopLevelWindow &topWindow, const wxSize &panelSize) {
+  const wxSize dipSize = topWindow.FromDIP(panelSize);
+  const wxRect workArea = wxDisplay(&topWindow).GetClientArea();
+
+  return wxSize(
+    std::min(dipSize.GetWidth(), workArea.GetWidth()),
+    std::min(dipSize.GetHeight(), workArea.GetHeight()));
+}
 
 GOGUIPanelView *GOGUIPanelView::createWithFrame(
   GODocumentBase *doc, GOGUIPanel *panel) {
@@ -54,12 +73,12 @@ GOGUIPanelView::GOGUIPanelView(
   // screen)
   topWindow->SetBackgroundColour(*wxBLACK);
 
-  // Set maximum size to the size the window would have with scaling 100%
-  // However, still within the default maximum limits, whatever those may be
-  // Set an initial client size to what it would be with scaling 100%
+  // No maximum size: the panel zooms to fill any window.
+  // Set an initial client size to the panel size at the display's DPI
+  // scaling (100% on a standard display), but not larger than the display
   topWindow->SetMaxSize(wxSize(wxDefaultCoord, wxDefaultCoord));
-  topWindow->SetClientSize(m_panelwidget->GetSize());
-  // frame->SetMaxSize(frame->GetSize());
+  topWindow->SetClientSize(
+    initial_client_size(*topWindow, m_panelwidget->GetSize()));
 
   // Set a minimum size for the window, just some small value
   topWindow->SetMinClientSize(wxSize(100, 100));
