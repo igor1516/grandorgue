@@ -48,6 +48,17 @@ static const uint16_t *get_rates(const Curve &curve) {
   return curve.GetChunk(LoopPosition(curve.GetNLoopFrames()));
 }
 
+/**
+ * @return the largest integer not greater than numerator / denominator
+ * @param numerator any value
+ * @param denominator must be positive
+ */
+static int64_t floor_div(int64_t numerator, int64_t denominator) {
+  const int64_t quotient = numerator / denominator;
+
+  return quotient - (numerator % denominator < 0 ? 1 : 0);
+}
+
 static uint16_t random_rate(std::mt19937 &rng) {
   return (
     uint16_t)(Curve::MIN_RATE_UNITS + rng() % (Curve::MAX_RATE_UNITS - Curve::MIN_RATE_UNITS + 1));
@@ -132,14 +143,16 @@ void GOTestSoundVibratoPitchRateCurve::TestApplyAffineTransform() {
 
     Curve::applyAffineTransform(rates.data(), rates.size(), {kNum, kDen, cNum});
     for (unsigned rateI = 0; rateI < rates.size(); ++rateI) {
-      const long double exact
-        = ((long double)kNum * orig[rateI] + cNum) / (long double)kDen;
-      const long double rounded = std::floor(exact + 0.5L);
-      const long double expected = std::clamp<long double>(
+      // round(n / d) = floor((2n + d) / 2d), in exact integer arithmetic: a
+      // floating-point reference is not exact under -ffast-math (used by the
+      // release builds), where floor(x + 0.5) may round an exact half down
+      const int64_t numerator = kNum * (int64_t)orig[rateI] + cNum;
+      const int64_t rounded = floor_div(2 * numerator + kDen, 2 * kDen);
+      const int64_t expected = std::clamp<int64_t>(
         rounded, Curve::MIN_RATE_UNITS, Curve::MAX_RATE_UNITS);
 
       GOAssert(
-        (long double)rates[rateI] == expected,
+        (int64_t)rates[rateI] == expected,
         "applyAffineTransform must round to nearest and clamp");
     }
   }
