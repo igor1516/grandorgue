@@ -96,6 +96,12 @@ private:
 
   void initFont();
 
+  /**
+   * Whether the panel takes the keyboard focus when it is clicked or raised:
+   * always on GTK, otherwise only when the organ has keyboard shortcuts.
+   */
+  bool IsFocusAccepted() const;
+
   /** Computes and stores m_Scale so that the panel fits into `size`. */
   void ComputeScale(const wxSize &size);
   /** The panel's pixel size at the current m_Scale. */

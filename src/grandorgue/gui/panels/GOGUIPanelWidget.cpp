@@ -62,7 +62,7 @@ GOGUIPanelWidget::GOGUIPanelWidget(
   m_BGImage = m_ClientBitmap.ConvertToImage();
   m_Background.BuildScaledBitmap(m_Scale, wxRect(0, 0, 0, 0), NULL);
   m_BGInit = true;
-  SetCanFocus(m_panel->IsKeyboardInputUsed());
+  SetCanFocus(IsFocusAccepted());
 }
 
 GOGUIPanelWidget::~GOGUIPanelWidget() {
@@ -81,11 +81,27 @@ void GOGUIPanelWidget::initFont() {
   m_FontScale = 62.0 / cy;
 }
 
-void GOGUIPanelWidget::Focus() {
-  const bool isKeyboardUsed = m_panel->IsKeyboardInputUsed();
+bool GOGUIPanelWidget::IsFocusAccepted() const {
+#ifdef __WXGTK__
+  // With no focused window in a panel frame, GTK does not deliver the keys
+  // to the frame at all, so the shortcuts of the main window and F11 (full
+  // screen) would not work there. GTK does not show an on-screen keyboard
+  // for a focused panel, so the panel always takes the focus.
+  return true;
+#else
+  // A focusable panel makes Windows show the on-screen keyboard when the
+  // panel is tapped on a touch screen. Windows delivers the keys to a frame
+  // without a focused window, so the focus is needed only for the keyboard
+  // shortcuts of the organ.
+  return m_panel->IsKeyboardInputUsed();
+#endif
+}
 
-  SetCanFocus(isKeyboardUsed);
-  if (isKeyboardUsed && !HasFocus())
+void GOGUIPanelWidget::Focus() {
+  const bool isFocusAccepted = IsFocusAccepted();
+
+  SetCanFocus(isFocusAccepted);
+  if (isFocusAccepted && !HasFocus())
     SetFocus();
 }
 
