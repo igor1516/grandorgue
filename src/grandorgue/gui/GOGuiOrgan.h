@@ -126,6 +126,9 @@ private:
    * organ's CMB. Unlike mp_MainWindowData/m_panels, has no auto-save path
    * via RegisterSaveableObject(), so SaveOrganGui() writes it explicitly. */
   GOSizeKeeper m_StopWindowSizeKeeper;
+  /** Saved position, size and full screen state of the touch console, saved
+   * explicitly by SaveOrganGui() like m_StopWindowSizeKeeper */
+  GOSizeKeeper m_TouchConsoleSizeKeeper;
 
   /*
    * lifecycle-hook bodies, in Controller's OnLoad/BeforeSave/OnSave/OnClear
@@ -262,6 +265,8 @@ public:
   void ShowOrganSettingsDialog();
   void ShowMidiList();
   void ShowStops();
+  /** Opens the touch console of the organ, or raises it if it is open */
+  void ShowTouchConsole();
 
   /**
    * @param obj the MIDI object whose settings dialog to show

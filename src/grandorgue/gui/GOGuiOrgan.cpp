@@ -17,6 +17,7 @@
 #include "gui/dialogs/organ-settings/GOOrganSettingsDialog.h"
 #include "gui/frames/GOMainWindowData.h"
 #include "gui/frames/GOStopsWindow.h"
+#include "gui/frames/GOTouchConsoleWindow.h"
 #include "gui/panels/GOGUIBankedGeneralsPanel.h"
 #include "gui/panels/GOGUICouplerManualsAndVolumePanel.h"
 #include "gui/panels/GOGUICouplerPanel.h"
@@ -99,6 +100,7 @@ void GOGuiOrgan::LoadOrganGui(GOConfigReader &cfg) {
   }
 
   m_StopWindowSizeKeeper.Load(cfg, wxT("Stops"));
+  m_TouchConsoleSizeKeeper.Load(cfg, wxT("TouchConsole"));
 
   for (GOGUIPanelCreator *pPanelCreator : m_PanelCreators)
     pPanelCreator->CreatePanels(cfg);
@@ -117,6 +119,7 @@ void GOGuiOrgan::SyncState() {
 
 void GOGuiOrgan::SaveOrganGui(GOConfigWriter &cfg) {
   m_StopWindowSizeKeeper.Save(cfg);
+  m_TouchConsoleSizeKeeper.Save(cfg);
 }
 
 void GOGuiOrgan::ClearOrganGui() {
@@ -259,6 +262,15 @@ void GOGuiOrgan::ShowStops() {
       GOGuiOrgan::STOPS,
       stopsWindow, // Otherwise GOStopsWindow::SyncState() wont be called
       stopsWindow);
+  }
+}
+
+void GOGuiOrgan::ShowTouchConsole() {
+  if (!showWindow(GOGuiOrgan::TOUCH_CONSOLE, NULL) && mp_controller) {
+    auto pWindow = new GOTouchConsoleWindow(
+      this, nullptr, m_TouchConsoleSizeKeeper, *mp_controller);
+
+    registerWindow(GOGuiOrgan::TOUCH_CONSOLE, pWindow, pWindow);
   }
 }
 

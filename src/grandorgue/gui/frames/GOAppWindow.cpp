@@ -101,6 +101,7 @@ EVT_MENU(ID_FILE_CACHE_DELETE, GOAppWindow::OnCacheDelete)
 EVT_MENU(ID_ORGAN_EDIT, GOAppWindow::OnOrganSettings)
 EVT_MENU(ID_MIDI_LIST, GOAppWindow::OnMidiList)
 EVT_MENU(ID_STOPS, GOAppWindow::OnStops)
+EVT_MENU(ID_TOUCH_CONSOLE, GOAppWindow::OnTouchConsole)
 EVT_MENU(ID_MIDI_MONITOR, GOAppWindow::OnMidiMonitor)
 EVT_MENU(ID_AUDIO_PANIC, GOAppWindow::OnAudioPanic)
 EVT_MENU(ID_AUDIO_MEMSET, GOAppWindow::OnAudioMemset)
@@ -264,6 +265,8 @@ GOAppWindow::GOAppWindow(
   m_audio_menu->Append(
     ID_MIDI_LIST, _("M&idi Objects"), wxEmptyString, wxITEM_CHECK);
   m_audio_menu->Append(ID_STOPS, _("Stops"), wxEmptyString, wxITEM_CHECK);
+  m_audio_menu->Append(
+    ID_TOUCH_CONSOLE, _("Touch &console"), wxEmptyString, wxITEM_CHECK);
   m_audio_menu->AppendSeparator();
   m_audio_menu->Append(
     ID_AUDIO_STATE, _("&Sound Output State"), wxEmptyString, wxITEM_NORMAL);
@@ -861,6 +864,9 @@ void GOAppWindow::OnUpdateLoaded(wxUpdateUIEvent &event) {
       mp_organ && mp_organ->WindowExists(GOGuiOrgan::MIDI_LIST, NULL));
   else if (event.GetId() == ID_STOPS)
     event.Check(mp_organ && mp_organ->WindowExists(GOGuiOrgan::STOPS, NULL));
+  else if (event.GetId() == ID_TOUCH_CONSOLE)
+    event.Check(
+      mp_organ && mp_organ->WindowExists(GOGuiOrgan::TOUCH_CONSOLE, NULL));
   else if (event.GetId() == ID_MIDI_LIST)
     event.Check(m_MidiMonitor);
 
@@ -1292,6 +1298,11 @@ void GOAppWindow::OnMidiList(wxCommandEvent &event) {
 void GOAppWindow::OnStops(wxCommandEvent &event) {
   if (mp_organ)
     mp_organ->ShowStops();
+}
+
+void GOAppWindow::OnTouchConsole(wxCommandEvent &event) {
+  if (mp_organ)
+    mp_organ->ShowTouchConsole();
 }
 
 void GOAppWindow::OnHelp(wxCommandEvent &event) {

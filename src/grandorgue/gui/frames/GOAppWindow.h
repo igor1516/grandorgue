@@ -154,6 +154,7 @@ private:
   void OnOrganSettings(wxCommandEvent &event);
   void OnMidiList(wxCommandEvent &event);
   void OnStops(wxCommandEvent &event);
+  void OnTouchConsole(wxCommandEvent &event);
 
   void OnAudioPanic(wxCommandEvent &event);
   void OnAudioMemset(wxCommandEvent &event);

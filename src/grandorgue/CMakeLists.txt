@@ -110,6 +110,7 @@ gui/frames/GOConsoleElements.cpp
 gui/frames/GOLogWindow.cpp
 gui/frames/GOMainWindowData.cpp
 gui/frames/GOStopsWindow.cpp
+gui/frames/GOTouchConsoleWindow.cpp
 gui/panels/primitives/GOBitmap.cpp
 gui/panels/primitives/GODC.cpp
 gui/panels/primitives/GOFont.cpp

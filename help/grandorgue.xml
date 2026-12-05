@@ -607,6 +607,30 @@ Opens a bunch of menus and sub menus allowing to select a new tuning temperament
 	    disengaging the object in the organ
           </para>
         </sect3>
+        <sect3 id="touchconsole">
+          <title>Touch console</title>
+          <indexterm><primary>Touch console</primary></indexterm>
+          <para>
+Opens a window for a touch screen with all stops, couplers, tremulants and
+switches of the organ as large tiles, grouped by manual. A tile is lit when its
+object is engaged; tapping it engages or disengages the object. The tiles wrap to
+the width of the window and follow the state of the organ, so changes made from
+MIDI, the panels or a combination are shown at once.
+          </para>
+          <para>
+The bar at the bottom holds the combination sequencer: the previous and the next
+combination, the current position, <emphasis>Set</emphasis>,
+<emphasis>GC</emphasis> (general cancel) and the first ten general pistons. They
+work like the same buttons of the setter panels: to store the current
+registration in a general piston, tap <emphasis>Set</emphasis>, the piston and
+<emphasis>Set</emphasis> again.
+          </para>
+          <para>
+The window works with every organ, without changes to its ODF. Press
+<emphasis>F11</emphasis> to show it full screen. Its size, position and full
+screen state are saved in the organ settings.
+          </para>
+        </sect3>
         <sect3>
           <title>Sound Output State</title>
           <mediaobject><imageobject><imagedata fileref="images/sound_output_state.png"/></imageobject></mediaobject>
